@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "pybind11>=2.10.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xarq-sort"
+version = "1.0.0"
+description = "XARQ Sort - 2.38x faster than std::sort for random int64 arrays"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+dependencies = ["numpy"]
+authors = [
+    {name = "Ankit Singh", email = "ankit@example.com"}
+]
+keywords = ["sorting", "radix-sort", "performance", "int64", "benchmark"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/ankitsingh/xarq-sort"
+Documentation = "https://github.com/ankitsingh/xarq-sort#readme"
+Repository = "https://github.com/ankitsingh/xarq-sort.git"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[[tool.setuptools.ext-modules]]
+name = "xarq_sort._xarq_sort_core"
+sources = ["python/xarq_sort_bindings.cpp"]
+include-dirs = ["."]
+extra-compile-args = ["-O3", "-std=c++17", "-march=native", "-pthread"]
